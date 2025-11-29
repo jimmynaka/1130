@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity MCP Setup Flow</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-color: #8b5cf6;
+            /* Antigravity Purple */
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #0f172a;
+            text-align: center;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            overflow-x: auto;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .step-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.2s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .step-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.25rem;
+        }
+
+        .step-card p {
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        code {
+            background: #e2e8f0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Antigravity MCP Setup Flow</h1>
+    <div class="container">
+        <div class="mermaid">
+            graph TD
+            Start([開始]) --> ChooseMethod{設定方法の選択}
+
+            ChooseMethod -->|Storeから (推奨)| StoreMethod[MCP Store]
+            ChooseMethod -->|手動設定| ManualMethod[Manual Config]
+
+            subgraph Store_Flow [MCP Store経由]
+            StoreMethod --> OpenMenu1[メニュー '...' を開く]
+            OpenMenu1 --> SelectStore[MCP Storeを選択]
+            SelectStore --> SearchAirtable[Airtableを検索]
+            SearchAirtable --> ClickInstall[Installをクリック]
+            ClickInstall --> Auth[認証・連携]
+            end
+
+            subgraph Manual_Flow [手動設定 (mcp_config.json)]
+            ManualMethod --> OpenMenu2[メニュー '...' を開く]
+            OpenMenu2 --> ManageServers[Manage MCP Servers]
+            ManageServers --> ViewConfig[View raw config]
+            ViewConfig --> EditJson[mcp_config.jsonを編集]
+            EditJson --> AddJsonConfig[Airtable設定を追加]
+            end
+
+            Auth --> Verify[接続確認]
+            AddJsonConfig --> Verify
+
+            Verify --> Finish([完了])
+
+            classDef default fill:#fff,stroke:#333,stroke-width:1px,rx:5,ry:5;
+            classDef highlight fill:#f3e8ff,stroke:#8b5cf6,stroke-width:2px,rx:5,ry:5;
+            classDef startend fill:#1e293b,stroke:#1e293b,color:#fff,rx:20,ry:20;
+
+            class StoreMethod,ManualMethod highlight;
+            class Start,Finish startend;
+        </div>
+
+        <div class="steps">
+            <div class="step-card">
+                <h3>Method 1: MCP Store (推奨)</h3>
+                <p>Antigravityエディタのメニューから「MCP Store」を開き、Airtableを選択してインストールします。画面の指示に従って認証を行うだけで、簡単に接続できます。</p>
+            </div>
+            <div class="step-card">
+                <h3>Method 2: 手動設定</h3>
+                <p>「Manage MCP Servers」から「View raw config」を選択し、<code>mcp_config.json</code>
+                    を直接編集します。<code>airtable-mcp-server</code> の設定とAPIキーを手動で記述します。</p>
+            </div>
+            <div class="step-card">
+                <h3>接続確認</h3>
+                <p>設定完了後、Antigravityエディタ上でAirtableのデータに関する質問（例：「Baseのリストを表示して」）を行い、正しく応答が返ってくるか確認します。</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            Generated for Antigravity AI MCP Setup
+        </div>
+    </div>
+</body>
+
+</html>
